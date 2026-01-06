@@ -1,6 +1,6 @@
 # Binaries
-server
-task-mcp
+/server
+/task-mcp
 cmd/cli-test/cli-test
 
 # Database

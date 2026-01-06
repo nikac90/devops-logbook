@@ -9,7 +9,7 @@ import (
 
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/mcp"
-	"github.com/markonikolic/devops-logbook/internal/mcpclient"
+	"github.com/nikac90/devops-logbook/internal/mcpclient"
 	"github.com/tmc/langchaingo/agents"
 	"github.com/tmc/langchaingo/llms/googleai"
 	"github.com/tmc/langchaingo/tools"

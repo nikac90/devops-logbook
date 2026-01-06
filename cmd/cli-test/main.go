@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/markonikolic/devops-logbook/internal/agent"
+	"github.com/nikac90/devops-logbook/internal/agent"
 )
 
 func main() {

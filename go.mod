@@ -1,4 +1,4 @@
-module github.com/markonikolic/devops-logbook
+module github.com/nikac90/devops-logbook
 
 go 1.24.4
 
