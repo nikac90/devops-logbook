@@ -1,0 +1,21 @@
+# Binaries
+server
+task-mcp
+cmd/cli-test/cli-test
+
+# Database
+tasks.db
+
+# Environment
+.env
+
+# Go
+go.work
+/tmp/
+
+# Node
+node_modules/
+npm-debug.log
+
+# OS
+.DS_Store

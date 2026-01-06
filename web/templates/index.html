@@ -1,0 +1,93 @@
+{{define "content"}}
+<div class="flex h-full">
+    <!-- LEFT: Chat Interface -->
+    <div class="flex-1 flex flex-col border-r border-gray-800 relative bg-gray-900">
+        <!-- Header -->
+        <header class="p-4 border-b border-gray-800 flex justify-between items-center bg-gray-900/50 backdrop-blur">
+            <h1 class="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                DevOps Logbook
+            </h1>
+            <div class="text-xs text-gray-500 font-mono">Agent: Gemini 2.0</div>
+        </header>
+
+        <!-- Chat History -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-6 pb-24">
+            <!-- Welcome Message -->
+            <div class="flex justify-start">
+                <div class="max-w-[80%] rounded-2xl p-4 bg-gray-800 text-gray-100 shadow-lg border border-gray-700/50">
+                    <p>Hello! I'm your DevOps Agent. I can help you manage tasks, check system status, or run commands.
+                        How can I assist you today?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-gray-900 to-transparent pt-10">
+            <form hx-post="/chat" hx-target="#chat-messages" hx-swap="beforeend" class="relative group" _="-">
+                <!-- hyperscript placeholder if needed later -->
+
+                <input type="text" name="message" placeholder="Ask to add a task..."
+                    class="w-full bg-gray-800/90 text-white placeholder-gray-500 rounded-xl py-4 px-6 pr-12 focus:outline-none focus:ring-2 focus:ring-purple-500/50 border border-gray-700 shadow-2xl transition-all"
+                    autocomplete="off" autofocus required>
+
+                <button type="submit"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RIGHT: Task Board (Placeholder for now) -->
+    <div class="w-96 bg-gray-950 flex flex-col border-l border-gray-800/50 hidden md:flex">
+        <header class="p-4 border-b border-gray-800">
+            <h2 class="font-semibold text-gray-300">Live Tasks</h2>
+        </header>
+        <div class="p-4 space-y-3" hx-get="/tasks" hx-trigger="load, tasksUpdated from:body" hx-swap="innerHTML">
+            <!-- Tasks will load here -->
+            <div class="animate-pulse space-y-3">
+                <div class="h-16 bg-gray-900/50 rounded-lg"></div>
+                <div class="h-16 bg-gray-900/50 rounded-lg"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-scroll to bottom of chat
+    const chatContainer = document.getElementById('chat-messages');
+    const observer = new MutationObserver(() => {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+    observer.observe(chatContainer, { childList: true });
+</script>
+{{end}}
+
+{{define "message_pair"}}
+<!-- User Message -->
+<div class="flex justify-end animate-fade-in-up">
+    <div class="max-w-[80%] rounded-2xl rounded-tr-sm p-4 bg-gray-700 text-white shadow-md">
+        <p>{{.UserMsg.Content}}</p>
+        <div class="text-[10px] text-gray-400 mt-2 text-right">{{.UserMsg.Time}}</div>
+    </div>
+</div>
+
+<!-- Agent Message -->
+<div class="flex justify-start animate-fade-in-up">
+    <div
+        class="max-w-[80%] rounded-2xl rounded-tl-sm p-4 bg-gray-800 text-gray-100 shadow-lg border border-gray-700/50">
+        <!-- Render Markdown-like content safely? For now just text -->
+        <div class="prose prose-invert prose-sm">
+            <p class="whitespace-pre-wrap">{{.AgentMsg.Content}}</p>
+        </div>
+        <div class="text-[10px] text-gray-500 mt-2 flex justify-between items-center">
+            <span>Gemini 2.0</span>
+            <span>{{.AgentMsg.Time}}</span>
+        </div>
+    </div>
+</div>
+{{end}}

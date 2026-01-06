@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8081:8080" # Map 8081 locally to container 8080 to avoid conflict with dev server
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./tasks.db:/app/tasks.db # Persist DB to host
